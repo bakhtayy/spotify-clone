@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>spotify clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<!-- Whole app fills the screen. Only the sidebar and main panel scroll. -->
+
+<body class="bg-black text-white h-screen flex flex-col overflow-hidden">
+
+    <!--header-->
+    <header class="flex items-center w-full gap-2 sm:gap-3 px-2 py-2 shrink-0">
+        <!--spotify icon-->
+        <img src="spotify.svg" alt="spotifylogo" class="w-8 h-8 invert shrink-0 color:#1DD05D">
+
+        <!--home icon-->
+        <div
+            class="shrink-0 bg-[#242424] rounded-full p-2 sm:p-3 cursor-pointer transition hover:scale-105 hover:bg-[#3a3a3a] active:scale-95">
+            <img src="home.svg" class="w-5 h-5 sm:w-6 sm:h-6 invert">
+        </div>
+
+        <!--search-->
+        <div
+            class="flex items-center flex-1 min-w-0 max-w-[550px] gap-3 bg-[#242424] rounded-full px-4 py-2 sm:py-3 hover:bg-[#3a3a3a]">
+            <img src="search.svg" class="w-4 h-6 invert shrink-0">
+            <input type="text" placeholder="What do you want to play?"
+                class="bg-transparent outline-none w-full min-w-0 text-white placeholder-gray-400 text-sm sm:text-base">
+        </div>
+
+        <!--premium support download-->
+        <div class="hidden lg:flex items-center gap-4 ml-auto pr-2 shrink-0 font-bold text-[#b3b3b3]">
+            <a href="#"
+                class="transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">Premium</a>
+            <a href="#"
+                class="transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">Support</a>
+            <a href="#"
+                class="transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">Download</a>
+        </div>
+        <div class="hidden lg:block w-px h-6 bg-white shrink-0"></div>
+
+        <!--install  sign up  log in-->
+        <div class="flex items-center gap-3 sm:gap-4 ml-auto lg:ml-0 shrink-0">
+            <a href="#"
+                class="hidden lg:flex items-center gap-2 font-semibold text-sm text-[#b3b3b3] transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">
+                <img src="install.svg" class="w-5 h-5 invert opacity-70">Install App</a>
+            <a href="#"
+                class="hidden sm:block font-bold text-sm text-[#b3b3b3] transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">Sign
+                up</a>
+            <a href="#"
+                class="bg-white text-black font-bold text-sm rounded-full px-4 sm:px-8 py-2 sm:py-3 whitespace-nowrap transition hover:scale-105 hover:bg-[#f0f0f0] active:scale-95 active:bg-[#b3b3b3]">Log
+                in</a>
+        </div>
+    </header>
+
+    <!--BODY ROW: sidebar on the left, main content on the right-->
+    <div class="flex flex-1 min-h-0 gap-2 px-2 pb-2">
+
+        <!--sidebar (hidden on phones)-->
+        <aside
+            class="hidden md:flex flex-col w-[300px] lg:w-[360px] xl:w-[400px] shrink-0 bg-[#121212] rounded-lg p-4 overflow-hidden [&::-webkit-scrollbar]:hidden">
+            <!--Library-->
+            <div class="flex items-center justify-between">
+                <h2 class="font-bold text-[#b3b3b3] hover:text-white cursor-pointer">Your Library</h2>
+                <button
+                    class="flex items-center gap-1 bg-[#1f1f1f] hover:bg-[#2a2a2a] rounded-full px-3 py-1 font-bold text-sm transition active:scale-95">
+                    <span class="text-xl leading-none">+</span> Create
+                </button>
+            </div>
+
+            <!--first box-->
+            <div class="bg-[#1f1f1f] rounded-lg p-4 mt-6">
+                <p class="font-bold">Create your first playlist</p>
+                <p class="text-sm mt-1">It's easy, we'll help you</p>
+                <button
+                    class="bg-white text-black font-bold text-sm rounded-full px-4 py-2 mt-4 transition hover:scale-105 active:scale-95 active:bg-[#b3b3b3]">
+                    Create playlist</button>
+            </div>
+
+            <!--second box-->
+            <div class="bg-[#1f1f1f] rounded-lg p-4 mt-6">
+                <p class="font-bold">Let's find some podcasts to follow</p>
+                <p class="text-sm mt-1">We'll keep you updated on new episodes</p>
+                <button
+                    class="bg-white text-black font-bold text-sm rounded-full px-4 py-2 mt-4 transition hover:scale-105 active:scale-95 active:bg-[#b3b3b3]">
+                    Browse podcasts</button>
+            </div>
+
+            <!--footer (below library)-->
+            <div class="mt-14">
+                <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#b3b3b3]">
+                    <a href="#" class="hover:underline">Legal</a>
+                    <a href="#" class="hover:underline">Safety &amp; Privacy Center</a>
+                    <a href="#" class="hover:underline">Privacy Policy</a>
+                    <a href="#" class="hover:underline">Cookies</a>
+                    <a href="#" class="hover:underline">About Ads</a>
+                    <a href="#" class="hover:underline">Accessibility</a>
+                </div>
+                <button
+                    class="flex items-center gap-2 border border-gray-500 hover:border-white rounded-full px-3 py-1 mt-6 text-sm font-bold transition hover:scale-105 active:scale-95">
+                    <span>🌐︎</span> English
+                </button>
+            </div>
+        </aside>
+
+        <!--main content (scrolls on its own, sits beside the sidebar)-->
+        <main class="flex-1 min-w-0 bg-[#121212] rounded-lg p-4 sm:p-6 overflow-y-auto [&::-webkit-scrollbar]:hidden">
+
+            <!--TRENDING SONGS-->
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Trending songs</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap">Show all</a>
+            </div>
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="good4u.jpg" alt="good4u" class="w-full aspect-square rounded-md></div>
+                    <p class=" font-bold mt-3 truncate">good 4u</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Olivia Rodrigo</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="birdsof.jpeg" alt="birdsof" class="w-full aspect-square rounded-md></div>
+                    <p class=" font-bold mt-3 truncate">Birds of a Feather</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Billie Eilish</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="greande.jpeg" alt="grenade" class="w-full aspect-square rounded-md></div>
+<p class=" font-bold mt-3 truncate">Grenade</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Bruno Mars</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="bloodstream.jpg" alt="bloodstream" class="w-full aspect-square rounded-md></div>
+                    <p class=" font-bold mt-3 truncate">Blood Stream</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Alyssa Grace</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="runaway.jpg" alt="runaway" class="w-full aspect-square rounded-md></div>
+ <p class=" font-bold mt-3 truncate">Runaway</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">AURORA</p>
+                </div>
+            </div>
+            <!--POPULAR ARTISTS-->
+            <div class="flex items-center justify-between mt-8 mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Popular artists</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap">Show all</a>
+            </div>
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="brunomars.jpg" alt="bruno" class="w-full aspect-square rounded-full objecr-cover></div>
+                    <p class=" font-bold mt-3 truncate">Bruno Mars</p>
+                    <p class="text-sm text-[#b3b3b3]">Artist</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="zayn.jpeg" alt="zayn" class="w-full aspect-square rounded-full objecr-cover></div>
+
+                    <p class=" font-bold mt-3 truncate">Zayn Malik</p>
+                    <p class="text-sm text-[#b3b3b3]">Artist</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="alyssa.jpg" alt="alyssa" class="w-full aspect-square rounded-full objecr-cover></div>
+     <p class=" font-bold mt-3 truncate">Alyssa Grace</p>
+                    <p class="text-sm text-[#b3b3b3]">Artist</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="faouzia.jpeg" alt="faouzia" class="w-full aspect-square rounded-full objecr-cover></div>
+
+                    <p class=" font-bold mt-3 truncate">Faouzia</p>
+                    <p class="text-sm text-[#b3b3b3]">Artist</p>
+                </div>
+            </div>
+
+            <!--POPULAR ALBUMS AND SINGLES-->
+            <div class="flex items-center justify-between mt-8 mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Popular albums and singles</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap ml-2">Show all</a>
+            </div>
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="mara.jpeg" alt="mara" class="w-full aspect-sqaure rounded-md object-cover">
+                    <p class="font-bold mt-3 truncate">On My Own</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Mara Manteau</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="good4u.jpg" alt="good" class="w-full aspect-sqaure rounded-md object-cover">
+                    <p class="font-bold mt-3 truncate">good 4u</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Olivia radrigo</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="faouzia.jpeg" alt="faouzia" class="w-full aspect-sqaure rounded-md object-cover">
+                    <p class="font-bold mt-3 truncate">Ethereal</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Faouzia</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="ariana.jpeg" alt="ariana" class="w-full aspect-sqaure rounded-md object-cover" <p
+                        class="font-bold mt-3 truncate">we can't be friends</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Ariana Grande</p>
+                </div>
+            </div>
+
+            <!--POPULAR RADIO-->
+            <div class="flex items-center justify-between mt-8 mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Popular radio</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap">Show all</a>
+            </div>
+            <!--radio1-->
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="radio1.jpeg" alt="radio1" class="w-full aspect-square rounded-md object-cover">
+                </div>
+                <!--radio2-->
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+
+                    <img src="radio2.jpeg" alt="radio2" class="w-full aspect-square rounded-md object-cover">
+                </div>
+                <!--radio3-->
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="radio3.jpeg" alt="radio3" class="w-full aspect-square rounded-md object-cover">
+                </div>
+                <!--radio4-->
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="radio4.jpeg" alt="radio4" class="w-full aspect-square rounded-md object-cover">
+
+                </div>
+            </div>
+
+            <!--FEATURED CHARTS-->
+            <div class="flex items-center justify-between mt-8 mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Featured Charts</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap">Show all</a>
+            </div>
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <div class="w-full aspect-square rounded-md bg-purple-500 p-3 flex flex-col justify-between">
+                        <p class="text-xl sm:text-2xl font-black leading-tight">Top Songs Global</p>
+                        <p class="text-xs font-bold text-right">Weekly Music Charts</p>
+                    </div>
+                    <p class="text-sm text-[#b3b3b3] mt-3 line-clamp-2">Your weekly update of the most played tracks
+                        globally.</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <div class="w-full aspect-square rounded-md bg-blue-800 p-3 flex flex-col justify-between">
+                        <p class="text-xl sm:text-2xl font-black leading-tight">Top Songs Pakistan</p>
+                        <p class="text-xs font-bold text-right">Weekly Music Charts</p>
+                    </div>
+                    <p class="text-sm text-[#b3b3b3] mt-3 line-clamp-2">Your weekly update of the most played tracks
+                        in Pakistan.</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <div
+                        class="w-full aspect-square rounded-md bg-gradient-to-b from-teal-600 to-blue-900 flex flex-col items-center justify-center">
+                        <p class="text-2xl font-black">Top 50</p>
+                        <p class="text-[10px] font-bold tracking-widest mt-3">GLOBAL</p>
+                    </div>
+                    <p class="text-sm text-[#b3b3b3] mt-3 line-clamp-2">Your daily update of the most played tracks
+                        right now.</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <div
+                        class="w-full aspect-square rounded-md bg-yellow-500 flex flex-col items-center justify-center">
+                        <p class="text-2xl font-black">Top 50</p>
+                        <p class="text-[10px] font-bold tracking-widest mt-3">PAKISTAN</p>
+                    </div>
+                    <p class="text-sm text-[#b3b3b3] mt-3 line-clamp-2">Your daily update of the most played tracks
+                        in Pakistan.</p>
+                </div>
+            </div>
+
+            <!--FOOTER-->
+            <footer class="mt-12 pt-8 border-t border-[#2a2a2a]">
+                <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-8">
+
+                    <div>
+                        <h3 class="font-bold mb-3">Company</h3>
+                        <ul class="space-y-3 text-[#b3b3b3]">
+                            <li><a href="#" class="hover:text-white hover:underline">About</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Jobs</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">For the Record</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold mb-3">Communities</h3>
+                        <ul class="space-y-3 text-[#b3b3b3]">
+                            <li><a href="#" class="hover:text-white hover:underline">For Artists</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">For Creators</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">For Authors</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Developers</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Advertising</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Investors</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Vendors</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold mb-3">Useful links</h3>
+                        <ul class="space-y-3 text-[#b3b3b3]">
+                            <li><a href="#" class="hover:text-white hover:underline">Support</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Free Mobile App</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Popular by Country</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Top Song Lyrics</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Import your music</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold mb-3">Spotify Plans</h3>
+                        <ul class="space-y-3 text-[#b3b3b3]">
+                            <li><a href="#" class="hover:text-white hover:underline">Premium Duo</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Premium Family</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Premium Student</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Spotify Free</a></li>
+                        </ul>
+                    </div>
+
+                    <!--social icons-->
+                    <div class="flex gap-3 items-start xl:justify-end">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-[#1f1f1f] flex items-center justify-center text-xs font-bold transition hover:bg-[#2a2a2a] hover:scale-105 active:scale-95">IG</a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-[#1f1f1f] flex items-center justify-center font-bold transition hover:bg-[#2a2a2a] hover:scale-105 active:scale-95">X</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>
